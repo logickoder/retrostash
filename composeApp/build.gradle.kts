@@ -14,7 +14,11 @@ kotlin {
 
     android {
         namespace = "dev.logickoder.retrostash.example.shared"
-        compileSdk = libs.versions.android.sdk.version.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.sdk.version.get().toInt()) {
+                minorApiLevel = libs.versions.android.sdk.minor.get().toInt()
+            }
+        }
         minSdk = 24
     }
 

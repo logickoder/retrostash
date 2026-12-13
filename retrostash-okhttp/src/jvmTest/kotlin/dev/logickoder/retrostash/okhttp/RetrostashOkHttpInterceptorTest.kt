@@ -242,7 +242,7 @@ class RetrostashOkHttpInterceptorTest {
     private class FakeChain(
         private val request: Request,
         private val proceedBlock: (Request) -> Response,
-    ) : Interceptor.Chain {
+    ) : Interceptor.Chain by unsupportedChain() {
         override fun request(): Request = request
 
         override fun proceed(request: Request): Response = proceedBlock(request)
@@ -264,6 +264,14 @@ class RetrostashOkHttpInterceptorTest {
         override fun writeTimeoutMillis(): Int = 10_000
 
         override fun withWriteTimeout(timeout: Int, unit: TimeUnit): Interceptor.Chain = this
+    }
+
+    // okhttp adds Chain members often; only the overrides above are exercised.
+    private companion object {
+        fun unsupportedChain(): Interceptor.Chain = java.lang.reflect.Proxy.newProxyInstance(
+            Interceptor.Chain::class.java.classLoader,
+            arrayOf(Interceptor.Chain::class.java),
+        ) { _, method, _ -> throw UnsupportedOperationException("${method.name} not needed in unit test") } as Interceptor.Chain
     }
 
     private object EmptyRequestBody : okhttp3.RequestBody() {

@@ -5,7 +5,11 @@ plugins {
 
 android {
     namespace = "dev.logickoder.retrostash.example"
-    compileSdk = libs.versions.android.sdk.version.get().toInt()
+    compileSdk {
+        version = release(libs.versions.android.sdk.version.get().toInt()) {
+            minorApiLevel = libs.versions.android.sdk.minor.get().toInt()
+        }
+    }
 
     defaultConfig {
         applicationId = "dev.logickoder.retrostash.example"
