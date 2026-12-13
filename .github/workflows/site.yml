@@ -103,7 +103,6 @@ jobs:
           path: |
             ~/.gradle/nodejs
             ~/.gradle/yarn
-            kotlin-js-store
           key: wasm-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
           restore-keys: |
             wasm-${{ runner.os }}-
