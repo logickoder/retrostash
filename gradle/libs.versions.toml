@@ -12,6 +12,8 @@ compose-multiplatform = "1.13.0"
 activity-compose = "1.13.0"
 android-sdk-version = "37"
 android-sdk-minor = "2"
+# Transitive npm dep of the Kotlin wasm toolchain; pinned for GHSA fixes.
+npm-ws = "8.23.0"
 
 [libraries]
 # Compose

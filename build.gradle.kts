@@ -30,3 +30,8 @@ dokka {
         outputDirectory.set(layout.buildDirectory.dir("dokka/html"))
     }
 }
+
+plugins.withType<org.jetbrains.kotlin.gradle.targets.wasm.yarn.WasmYarnPlugin> {
+    the<org.jetbrains.kotlin.gradle.targets.wasm.yarn.WasmYarnRootExtension>()
+        .resolution("ws", libs.versions.npm.ws.get())
+}
