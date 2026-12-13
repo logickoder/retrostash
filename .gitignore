@@ -11,3 +11,5 @@ build
 .kotlin
 .claude
 site
+# Xcode per-user state
+xcuserdata/
